@@ -1,4 +1,5 @@
 const STORAGE_KEY = "todo-list-tasks";
+const THEME_KEY = "todo-list-theme";
 
 const addForm = document.getElementById("add-form");
 const taskInput = document.getElementById("task-input");
@@ -8,6 +9,8 @@ const footer = document.getElementById("footer");
 const taskCount = document.getElementById("task-count");
 const headerDate = document.getElementById("header-date");
 const subtitle = document.getElementById("subtitle");
+const themeToggle = document.getElementById("theme-toggle");
+const themeSwitchLabel = document.getElementById("theme-switch-label");
 
 const isPtBr = [navigator.language, ...(navigator.languages || [])].some((lang) =>
   lang.toLowerCase().startsWith("pt-br")
@@ -25,6 +28,8 @@ const strings = isPtBr
       completeTask: (text) => `Concluir "${text}"`,
       deleteTask: (text) => `Excluir "${text}"`,
       taskCount: (n) => (n === 1 ? "📋 1 tarefa" : `📋 ${n} tarefas`),
+      themeLight: "Ativar modo claro",
+      themeDark: "Ativar modo escuro",
     }
   : {
       subtitle: "Organize your tasks",
@@ -35,6 +40,8 @@ const strings = isPtBr
       completeTask: (text) => `Complete "${text}"`,
       deleteTask: (text) => `Delete "${text}"`,
       taskCount: (n) => (n === 1 ? "📋 1 task" : `📋 ${n} tasks`),
+      themeLight: "Enable light mode",
+      themeDark: "Enable dark mode",
     };
 
 let tasks = loadTasks();
@@ -65,6 +72,27 @@ function formatHeaderDate() {
   return `📅 ${weekday}, ${datePart}`;
 }
 
+function loadTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  return saved === "light" ? "light" : "dark";
+}
+
+function updateThemeLabel(theme) {
+  themeSwitchLabel.title =
+    theme === "dark" ? strings.themeLight : strings.themeDark;
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? strings.themeLight : strings.themeDark
+  );
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.checked = theme === "light";
+  localStorage.setItem(THEME_KEY, theme);
+  updateThemeLabel(theme);
+}
+
 function applyLocale() {
   document.documentElement.lang = locale;
   headerDate.textContent = formatHeaderDate();
@@ -74,6 +102,7 @@ function applyLocale() {
   addForm.querySelector(".btn-add").setAttribute("aria-label", strings.addTask);
   taskList.setAttribute("aria-label", strings.taskList);
   emptyState.textContent = strings.empty;
+  updateThemeLabel(loadTheme());
 }
 
 function loadTasks() {
@@ -231,6 +260,11 @@ addForm.addEventListener("submit", (e) => {
   addTask(taskInput.value);
 });
 
+themeToggle.addEventListener("change", () => {
+  applyTheme(themeToggle.checked ? "light" : "dark");
+});
+
+applyTheme(loadTheme());
 applyLocale();
 render();
 taskInput.focus();

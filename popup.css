@@ -74,8 +74,9 @@ body {
 
 .header {
   position: relative;
-  text-align: center;
+  text-align: left;
   padding-top: 4px;
+  padding-right: 66px;
 }
 
 .theme-switch {

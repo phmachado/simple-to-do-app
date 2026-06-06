@@ -191,7 +191,21 @@ function createTaskElement(task) {
   checkbox.type = "checkbox";
   checkbox.className = "task-checkbox";
   checkbox.setAttribute("aria-label", strings.completeTask(task.text));
-  checkbox.addEventListener("change", () => completeTask(task.id));
+  checkbox.addEventListener("change", () => {
+    const li = checkbox.closest(".task-item");
+    if (!li) { completeTask(task.id); return; }
+
+    // Phase 1: strikethrough (260ms)
+    li.classList.add("completing");
+
+    setTimeout(() => {
+      // Phase 2: slide + fade out (320ms)
+      li.classList.remove("completing");
+      li.classList.add("completing-out");
+
+      li.addEventListener("animationend", () => completeTask(task.id), { once: true });
+    }, 260);
+  });
 
   const text = document.createElement("span");
   text.className = "task-text";

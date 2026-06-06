@@ -101,28 +101,66 @@ body {
 
 .theme-switch-track {
   position: relative;
-  display: block;
-  width: 44px;
-  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 58px;
+  height: 28px;
+  padding: 0 5px;
   background: var(--switch-track);
   border-radius: 999px;
   transition: background 0.2s;
+}
+
+.theme-switch-icon {
+  font-size: 0.7rem;
+  line-height: 1;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  user-select: none;
+}
+
+.theme-switch-input:not(:checked) + .theme-switch-track .theme-switch-icon--moon,
+.theme-switch-input:checked + .theme-switch-track .theme-switch-icon--sun {
+  opacity: 0.85;
 }
 
 .theme-switch-thumb {
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 18px;
-  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: var(--switch-thumb);
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
   transition: transform 0.2s;
+  z-index: 1;
+}
+
+.theme-switch-thumb-icon {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.theme-switch-thumb-icon--sun {
+  display: none;
 }
 
 .theme-switch-input:checked + .theme-switch-track .theme-switch-thumb {
-  transform: translateX(20px);
+  transform: translateX(30px);
+}
+
+.theme-switch-input:checked + .theme-switch-track .theme-switch-thumb-icon--moon {
+  display: none;
+}
+
+.theme-switch-input:checked + .theme-switch-track .theme-switch-thumb-icon--sun {
+  display: block;
 }
 
 .theme-switch-input:focus-visible + .theme-switch-track {

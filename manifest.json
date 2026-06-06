@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "To-Do List",
+  "version": "1.0.0",
+  "description": "Lista de tarefas simples no popup da extensão.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "To-Do List"
+  }
+}

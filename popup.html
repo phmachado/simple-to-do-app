@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title" id="header-date"></h1>
+        <p class="subtitle" id="subtitle"></p>
+      </header>
+
+      <form class="add-form" id="add-form" autocomplete="off">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="New task..."
+          maxlength="200"
+          aria-label="New task"
+        />
+        <button type="submit" class="btn btn-add" aria-label="Add task">
+          <span class="btn-add-icon">+</span>
+        </button>
+      </form>
+
+      <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+      <p class="empty-state" id="empty-state" hidden>✨ No tasks yet.</p>
+
+      <footer class="footer" id="footer" hidden>
+        <span id="task-count"></span>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
